@@ -2,6 +2,6 @@
 
 namespace vqx::model {
   bool is_valid(const std::filesystem::path& path) {
-    return true;
+    return std::filesystem::is_regular_file(path);
   }
 }
