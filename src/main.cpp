@@ -4,24 +4,16 @@
 int main(int argc, char *argv[]) {
   auto config = vqx::parse_args(argc, argv);
 
+  if (config.model.empty()) {
+    return 1;
+  }
+
   if (config.mode == "evaluate") {
-    if (!config.model.empty()) {
-      return 0;
-    }
-
-    return 1;
+    return 0;
   } else if (config.mode == "video") {
-    if (!config.model.empty()) {
-      return 0;
-    }
-
-    return 1;
+    return 0;
   } else if (config.mode == "live") {
-    if (!config.model.empty()) {
-      return 0;
-    }
-
-    return 1;
+    return 0;
   }
 
   return 1;
