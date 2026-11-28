@@ -3,9 +3,9 @@ add_executable(vqx_unit_tests
 )
 
 target_link_libraries(vqx_unit_tests PRIVATE
+  vqx_core
   GTest::gtest_main
 )
 
 include(GoogleTest)
-
 gtest_discover_tests(vqx_unit_tests)

@@ -1,5 +1,6 @@
 #include <gtest/gtest.h>
+#include "vqx/model/validator.hpp"
 
 TEST(ModelValidator, RejectsInvalidModel) {
-  FAIL() << "Model validation is not implemented";
+  EXPECT_FALSE(vqx::model::is_valid("nonexistent.pt"));
 }

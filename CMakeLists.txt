@@ -7,12 +7,18 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 include(FetchContent)
 
-add_executable(vqx 
-  src/main.cpp
+add_library(vqx_core
   src/vqx/args.cpp
+  src/vqx/model/validator.cpp
 )
 
-target_include_directories(vqx PRIVATE include)
+target_include_directories(vqx_core PUBLIC include)
+
+add_executable(vqx
+  src/main.cpp
+)
+
+target_link_libraries(vqx PRIVATE vqx_core)
 
 FetchContent_Declare(
   googletest
