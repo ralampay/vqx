@@ -1,7 +1,12 @@
 #include <iostream>
 
 int main(int argc, char *argv[]) {
-  std::cout << "VQX" << std::endl;
+  if (argc == 3 &&
+      std::string(argv[1]) == "--mode" &&
+      std::string(argv[2]) == "evaluate") {
 
-  return 0;
+    return 0;
+  }
+
+  return 1;
 }
