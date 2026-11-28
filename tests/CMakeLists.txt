@@ -1,10 +1,5 @@
 # Valid commands
 add_test(
-  NAME mode_evaluate
-  COMMAND vqx --mode evaluate
-)
-
-add_test(
   NAME mode_video
   COMMAND vqx --mode video --model model.pt
 )
@@ -20,6 +15,11 @@ add_test(
 )
 
 # Invalid commands
+
+add_test(
+  NAME mode_evaluate_without_model
+  COMMAND vqx --mode evaluate
+)
 
 add_test(
   NAME mode_video_without_model
@@ -55,6 +55,7 @@ add_test(
 set_tests_properties(
   mode_video_without_model
   mode_live_without_model
+  mode_evaluate_without_model
   mode_invalid
   mode_missing_value
   mode_missing
