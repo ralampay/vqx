@@ -5,4 +5,10 @@ project(vqx LANGUAGES CXX)
 set(CMAKE_CXX_STANDARD 23)
 set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
-add_executable(vqx src/main.cpp)
+add_executable(vqx 
+  src/main.cpp
+)
+
+enable_testing()
+
+add_subdirectory(tests)

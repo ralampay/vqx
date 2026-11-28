@@ -9,5 +9,8 @@ build:
 run: build
 	./build/vqx
 
+test: build
+	cd build && ctest --output-on-failure
+
 clean:
 	rm -rf build
