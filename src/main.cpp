@@ -1,10 +1,10 @@
 #include <iostream>
+#include "vqx/args.hpp"
 
 int main(int argc, char *argv[]) {
-  if (argc == 3 &&
-      std::string(argv[1]) == "--mode" &&
-      std::string(argv[2]) == "evaluate") {
+  auto config = vqx::parse_args(argc, argv);
 
+  if (config.mode == "evaluate") {
     return 0;
   }
 

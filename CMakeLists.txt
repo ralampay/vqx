@@ -9,7 +9,10 @@ include(FetchContent)
 
 add_executable(vqx 
   src/main.cpp
+  src/vqx/args.cpp
 )
+
+target_include_directories(vqx PRIVATE include)
 
 FetchContent_Declare(
   googletest
