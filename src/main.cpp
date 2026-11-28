@@ -6,6 +6,8 @@ int main(int argc, char *argv[]) {
 
   if (config.mode == "evaluate") {
     return 0;
+  } else if (config.mode == "video") {
+    return 0;
   }
 
   return 1;
