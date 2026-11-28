@@ -1,3 +1,7 @@
+# Add subdirectories
+add_subdirectory(unit)
+add_subdirectory(integration)
+
 # Valid commands
 add_test(
   NAME mode_video
