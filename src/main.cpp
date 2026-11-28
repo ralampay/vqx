@@ -11,9 +11,17 @@ int main(int argc, char *argv[]) {
 
     return 1;
   } else if (config.mode == "video") {
-    return 0;
+    if (!config.model.empty()) {
+      return 0;
+    }
+
+    return 1;
   } else if (config.mode == "live") {
-    return 0;
+    if (!config.model.empty()) {
+      return 0;
+    }
+
+    return 1;
   }
 
   return 1;
