@@ -7,6 +7,8 @@ set(CMAKE_CXX_STANDARD_REQUIRED ON)
 
 include(FetchContent)
 
+find_package(Torch REQUIRED)
+
 add_library(vqx_core
   src/vqx/args.cpp
   src/vqx/model/validator.cpp
