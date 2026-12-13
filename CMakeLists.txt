@@ -1,20 +1,28 @@
-cmake_minimum_required(VERSION 3.16)
+cmake_minimum_required(VERSION 3.20)
 
 project(vqx LANGUAGES CXX)
 
-set(CMAKE_CXX_STANDARD 23)
-set(CMAKE_CXX_STANDARD_REQUIRED ON)
+set(CMAKE_CXX_EXTENSIONS OFF)
 
-include(FetchContent)
+include(CTest)
 
-find_package(Torch REQUIRED)
+option(VQX_WITH_TORCH "Link LibTorch for model inference" OFF)
 
 add_library(vqx_core
   src/vqx/args.cpp
   src/vqx/model/validator.cpp
 )
 
-target_include_directories(vqx_core PUBLIC include)
+target_compile_features(vqx_core PUBLIC cxx_std_23)
+
+target_include_directories(vqx_core PUBLIC
+  "${PROJECT_SOURCE_DIR}/include"
+)
+
+if(VQX_WITH_TORCH)
+  include(cmake/dependencies/Torch.cmake)
+  target_link_libraries(vqx_core PUBLIC vqx_torch)
+endif()
 
 add_executable(vqx
   src/main.cpp
@@ -22,14 +30,7 @@ add_executable(vqx
 
 target_link_libraries(vqx PRIVATE vqx_core)
 
-FetchContent_Declare(
-  googletest
-  GIT_REPOSITORY https://github.com/google/googletest.git
-  GIT_TAG v1.17.0
-)
-
-FetchContent_MakeAvailable(googletest)
-
-enable_testing()
-
-add_subdirectory(tests)
+if(BUILD_TESTING)
+  include(cmake/dependencies/GoogleTest.cmake)
+  add_subdirectory(tests)
+endif()
