@@ -2,7 +2,7 @@
 set -euo pipefail
 
 # Run from repository root, regardless of where script is invoked
-cd -- "$(dirname -- "${BASH_SOURCE[0]}")"
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 
 cmake -S . -B build-with-torch \
   --log-level=VERBOSE \

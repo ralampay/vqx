@@ -1,3 +1,9 @@
+#!/usr/bin/env bash
+set -euo pipefail
+
+# Run from repository root, regardless of where script is invoked
+cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
+
 echo "Building with BUILD_TESTING=ON"
 cmake -S . -B build-local -DBUILD_TESTING=ON
 
