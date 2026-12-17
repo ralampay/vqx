@@ -1,5 +1,6 @@
 add_executable(vqx_unit_tests
   model/test_validator.cpp
+  model/test_metadata.cpp
 )
 
 target_link_libraries(vqx_unit_tests PRIVATE

@@ -1,6 +1,7 @@
 #include <iostream>
 #include "vqx/args.hpp"
 #include "vqx/model/validator.hpp"
+#include "vqx/commands/evaluate.cpp"
 
 int main(int argc, char *argv[]) {
   auto config = vqx::parse_args(argc, argv);
@@ -11,12 +12,7 @@ int main(int argc, char *argv[]) {
   }
 
   if (config.mode == "evaluate") {
-    if (!vqx::model::is_valid(config.model)) {
-      std::cerr << "Invalid model: " << config.model << '\n';
-
-      return 1;
-    }
-    return 0;
+    return vqx::commands::evaluate(config);
   } else if (config.mode == "video") {
     return 0;
   } else if (config.mode == "live") {

@@ -11,6 +11,7 @@ option(VQX_WITH_TORCH "Link LibTorch for model inference" OFF)
 add_library(vqx_core
   src/vqx/args.cpp
   src/vqx/model/validator.cpp
+  src/vqx/commands/evaluate.cpp
 )
 
 target_compile_features(vqx_core PUBLIC cxx_std_23)
