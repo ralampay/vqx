@@ -6,15 +6,10 @@ cd -- "$(dirname -- "${BASH_SOURCE[0]}")/.."
 
 BUILD_DIR="build-local"
 
-cleanup() {
-  echo "Cleaning up test artifacts..."
-  rm -rf -- "$BUILD_DIR"
-}
-
-trap cleanup EXIT
-
 echo "Configuring tests..."
-cmake -S . -B "$BUILD_DIR" -DBUILD_TESTING=ON
+cmake -S . -B "$BUILD_DIR" \
+  -DBUILD_TESTING=ON \
+  -DFETCHCONTENT_UPDATES_DISCONNECTED=ON
 
 echo "Building artifacts..."
 cmake --build "$BUILD_DIR" --parallel 2
