@@ -39,3 +39,9 @@ TEST_F(ModelMetadataTest, RejectsUnsupportedSchemaVersion) {
 
   EXPECT_FALSE(vqx::model::is_valid(metadata));
 }
+
+TEST_F(ModelMetadataTest, RejectsUnsupportedModelFamily) {
+  metadata.model_family = "yolo26";
+
+  EXPECT_FALSE(vqx::model::is_valid(metadata));
+}

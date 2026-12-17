@@ -1,8 +1,15 @@
+#include <algorithm>
+#include <array>
+#include <string_view>
+
 #include "vqx/model/validator.hpp"
 
 namespace vqx::model {
   namespace {
     constexpr std::string_view SUPPORTED_SCHEMA_VERSION = "1.0";
+    constexpr std::array<std::string_view, 1> SUPPORTED_MODEL_FAMILIES = {
+      "yolox"
+    };
   }
 
   bool is_valid(const std::filesystem::path& path) {
@@ -10,7 +17,11 @@ namespace vqx::model {
   }
 
   bool is_valid(const Metadata& metadata) {
-    if(metadata.schema_version != SUPPORTED_SCHEMA_VERSION) {
+    if (metadata.schema_version != SUPPORTED_SCHEMA_VERSION) {
+      return false;
+    }
+
+    if (!std::ranges::contains(SUPPORTED_MODEL_FAMILIES, metadata.model_family)) {
       return false;
     }
 
