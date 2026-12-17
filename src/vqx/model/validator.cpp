@@ -34,6 +34,10 @@ namespace vqx::model {
       return false;
     }
 
+    if (metadata.size.empty()) {
+      return false;
+    }
+
     return metadata.nc > 0 && metadata.names.size() == static_cast<std::size_t>(metadata.nc);
   }
 }

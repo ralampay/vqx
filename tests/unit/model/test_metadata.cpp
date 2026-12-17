@@ -51,3 +51,9 @@ TEST_F(ModelMetadataTest, RejectsUnsupportedTask) {
 
   EXPECT_FALSE(vqx::model::is_valid(metadata));
 }
+
+TEST_F(ModelMetadataTest, RejectsEmptyModelSize) {
+  metadata.size.clear();
+
+  EXPECT_FALSE(vqx::model::is_valid(metadata));
+}
