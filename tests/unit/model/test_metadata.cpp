@@ -33,3 +33,9 @@ TEST_F(ModelMetadataTest, RejectsClassCountMismatch) {
 
   EXPECT_FALSE(vqx::model::is_valid(metadata));
 }
+
+TEST_F(ModelMetadataTest, RejectsUnsupportedSchemaVersion) {
+  metadata.schema_version = "2.0";
+
+  EXPECT_FALSE(vqx::model::is_valid(metadata));
+}
