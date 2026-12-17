@@ -45,3 +45,9 @@ TEST_F(ModelMetadataTest, RejectsUnsupportedModelFamily) {
 
   EXPECT_FALSE(vqx::model::is_valid(metadata));
 }
+
+TEST_F(ModelMetadataTest, RejectsUnsupportedTask) {
+  metadata.task = "invalid_task";
+
+  EXPECT_FALSE(vqx::model::is_valid(metadata));
+}

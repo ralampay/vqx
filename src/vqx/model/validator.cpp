@@ -7,8 +7,13 @@
 namespace vqx::model {
   namespace {
     constexpr std::string_view SUPPORTED_SCHEMA_VERSION = "1.0";
+
     constexpr std::array<std::string_view, 1> SUPPORTED_MODEL_FAMILIES = {
       "yolox"
+    };
+
+    constexpr std::array<std::string_view, 1> SUPPORTED_TASKS = {
+      "detect"
     };
   }
 
@@ -22,6 +27,10 @@ namespace vqx::model {
     }
 
     if (!std::ranges::contains(SUPPORTED_MODEL_FAMILIES, metadata.model_family)) {
+      return false;
+    }
+
+    if (!std::ranges::contains(SUPPORTED_TASKS, metadata.task)) {
       return false;
     }
 
