@@ -38,6 +38,10 @@ namespace vqx::model {
       return false;
     }
 
+    if (metadata.imgsz <= 0) {
+      return false;
+    }
+
     return metadata.nc > 0 && metadata.names.size() == static_cast<std::size_t>(metadata.nc);
   }
 }

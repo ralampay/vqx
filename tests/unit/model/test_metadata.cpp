@@ -57,3 +57,15 @@ TEST_F(ModelMetadataTest, RejectsEmptyModelSize) {
 
   EXPECT_FALSE(vqx::model::is_valid(metadata));
 }
+
+TEST_F(ModelMetadataTest, RejectsZeroImageSize) {
+  metadata.imgsz = 0;
+
+  EXPECT_FALSE(vqx::model::is_valid(metadata));
+}
+
+TEST_F(ModelMetadataTest, RejectsNegativeImageSize) {
+  metadata.imgsz = -1;
+
+  EXPECT_FALSE(vqx::model::is_valid(metadata));
+}
