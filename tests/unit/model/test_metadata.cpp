@@ -81,3 +81,19 @@ TEST_F(ModelMetadataTest, RejectsNegativeClassCounts) {
 
   EXPECT_FALSE(vqx::model::is_valid(metadata));
 }
+
+TEST_F(ModelMetadataTest, RejectsNonContiguousLabels) {
+  metadata.nc = 2;
+  metadata.names = {
+    {0, "person"},
+    {2, "vehicle"}
+  };
+
+  EXPECT_FALSE(vqx::model::is_valid(metadata));
+}
+
+TEST_F(ModelMetadataTest, RejectsEmptyClassName) {
+  metadata.names.at(3).clear();
+
+  EXPECT_FALSE(vqx::model::is_valid(metadata));
+}

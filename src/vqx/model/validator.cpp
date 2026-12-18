@@ -1,6 +1,7 @@
 #include <algorithm>
 #include <array>
 #include <string_view>
+#include <ranges>
 
 #include "vqx/model/validator.hpp"
 
@@ -42,6 +43,20 @@ namespace vqx::model {
       return false;
     }
 
-    return metadata.nc > 0 && metadata.names.size() == static_cast<std::size_t>(metadata.nc);
+    if (metadata.nc <= 0) {
+      return false;
+    }
+
+    if (std::ranges::any_of(
+          std::views::values(metadata.names),
+          std::ranges::empty
+        )) {
+      return false;
+    }
+
+    return std::ranges::equal(
+      std::views::keys(metadata.names),
+      std::views::iota(0, metadata.nc)
+    );
   }
 }
