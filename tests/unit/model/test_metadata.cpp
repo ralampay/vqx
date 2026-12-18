@@ -69,3 +69,15 @@ TEST_F(ModelMetadataTest, RejectsNegativeImageSize) {
 
   EXPECT_FALSE(vqx::model::is_valid(metadata));
 }
+
+TEST_F(ModelMetadataTest, RejectsZeroClasses) {
+  metadata.nc = 0;
+
+  EXPECT_FALSE(vqx::model::is_valid(metadata));
+}
+
+TEST_F(ModelMetadataTest, RejectsNegativeClassCounts) {
+  metadata.nc = -1;
+
+  EXPECT_FALSE(vqx::model::is_valid(metadata));
+}
