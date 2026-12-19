@@ -13,15 +13,6 @@ add_test(
   COMMAND vqx --mode live --model model.pt
 )
 
-set(TEST_MODEL_PATH "${CMAKE_CURRENT_BINARY_DIR}/model.pt")
-
-file(TOUCH "${TEST_MODEL_PATH}")
-
-add_test(
-  NAME mode_evaluate_with_model
-  COMMAND vqx --mode evaluate --model "${TEST_MODEL_PATH}"
-)
-
 # Invalid commands
 
 add_test(

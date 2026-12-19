@@ -2,6 +2,7 @@
 #include <array>
 #include <string_view>
 #include <ranges>
+#include <fstream>
 
 #include "vqx/model/validator.hpp"
 
@@ -16,10 +17,22 @@ namespace vqx::model {
     constexpr std::array<std::string_view, 1> SUPPORTED_TASKS = {
       "detect"
     };
+
+    constexpr std::array<char, 4> ZIP_HEADER = {
+      'P', 'K', '\x03', '\x04'
+    };
   }
 
   bool is_valid(const std::filesystem::path& path) {
-    return std::filesystem::is_regular_file(path);
+    if (!std::filesystem::is_regular_file(path)) {
+      return false;
+    }
+
+    std::ifstream file(path, std::ios::binary);
+    std::array<char, 4> header{};
+
+    return file.read(header.data(), header.size()) &&
+            header == ZIP_HEADER;
   }
 
   bool is_valid(const Metadata& metadata) {
