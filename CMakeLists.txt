@@ -22,6 +22,11 @@ target_include_directories(vqx_core PUBLIC
 
 if(VQX_WITH_TORCH)
   include(cmake/dependencies/Torch.cmake)
+
+  target_sources(vqx_core PRIVATE
+    src/vqx/model/checkpoint.cpp
+  )
+
   target_link_libraries(vqx_core PUBLIC vqx_torch)
 endif()
 
